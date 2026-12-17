@@ -1,319 +1,44 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="关于 SongQ-Young - 机器人控制规划算法工程师，专注于移动机器人和机械臂两大技术领域">
-    <title>关于我 - SongQ-Young - 机器人控制规划算法工程师</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="关于 SongQ-Young 和这个个人博客。">
+  <title>关于 | SongQ-Young</title>
+  <link rel="stylesheet" href="css/editorial.css">
 </head>
-<body>
-    <!-- 粒子背景 -->
-    <div id="particles-js"></div>
-
-    <!-- 导航栏 -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="index.html" class="nav-brand">SongQ-Young</a>
-
-            <ul class="nav-menu">
-                <li><a href="index.html" class="nav-link">首页</a></li>
-                <li><a href="projects.html" class="nav-link">项目</a></li>
-                <li><a href="archive.html" class="nav-link">归档</a></li>
-                <li><a href="tags.html" class="nav-link">标签</a></li>
-                <li><a href="about.html" class="nav-link active">关于</a></li>
-                <li><button id="theme-toggle" class="theme-toggle">🌙 深色</button></li>
-            </ul>
-
-            <button class="mobile-menu-btn">☰</button>
-        </div>
-    </nav>
-
-    <!-- 页面标题 -->
-    <section class="hero">
-        <div class="container">
-            <h1>👨‍💻 关于我</h1>
-            <p>机器人控制规划算法工程师 | 移动机器人 & 机械臂</p>
-        </div>
-    </section>
-
-    <!-- 主内容区 -->
-    <div class="container">
-        <!-- 个人介绍 -->
-        <section class="section">
-            <h2>🙋 个人介绍</h2>
-            <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-color); margin-bottom: 1.5rem;">
-                你好！我是 <strong>SongQ-Young</strong>，一名<strong>机器人控制规划算法工程师</strong>，专注于<strong>移动机器人</strong>和<strong>机械臂</strong>两大技术领域的研究与应用。
-            </p>
-
-            <div style="margin-bottom: 1.5rem;">
-                <h3 style="color: var(--primary-color); margin-bottom: 0.75rem;">🚗 移动机器人方向</h3>
-                <p style="font-size: 1rem; line-height: 1.8; color: var(--text-secondary); padding-left: 1rem; border-left: 3px solid var(--primary-color);">
-                    路径规划算法（A*、RRT、Hybrid A*）、自主导航系统、SLAM定位技术、局部避障控制。专注于提升移动机器人在复杂环境下的智能决策能力。
-                </p>
-            </div>
-
-            <div style="margin-bottom: 1.5rem;">
-                <h3 style="color: var(--secondary-color); margin-bottom: 0.75rem;">🦾 机械臂方向</h3>
-                <p style="font-size: 1rem; line-height: 1.8; color: var(--text-secondary); padding-left: 1rem; border-left: 3px solid var(--secondary-color);">
-                    运动学/动力学建模、轨迹规划与优化、力控制、视觉伺服、多机器人协同。致力于实现精准、高效的机械臂运动控制。
-                </p>
-            </div>
-
-            <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-color);">
-                在这里，我会分享机器人学、控制理论、规划算法的学习笔记与实践经验，以及在实际项目中遇到的技术挑战与解决方案。希望能与同行交流学习，共同进步。
-            </p>
-
-            <div class="about-highlights" style="display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap;">
-                <div style="display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.25rem; background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.3); border-radius: 20px;">
-                    <span style="font-size: 1.5rem;">🚗</span>
-                    <span style="font-weight: 600;">移动机器人</span>
-                </div>
-                <div style="display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.25rem; background: rgba(34, 211, 238, 0.1); border: 1px solid rgba(34, 211, 238, 0.3); border-radius: 20px;">
-                    <span style="font-size: 1.5rem;">🦾</span>
-                    <span style="font-weight: 600;">机械臂控制</span>
-                </div>
-                <div style="display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.25rem; background: rgba(168, 85, 247, 0.1); border: 1px solid rgba(168, 85, 247, 0.3); border-radius: 20px;">
-                    <span style="font-size: 1.5rem;">🎯</span>
-                    <span style="font-weight: 600;">算法优化</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- 技术栈 -->
-        <section class="section">
-            <h2>💻 技术栈</h2>
-            <div class="skills-grid">
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <span class="skill-name">C++ / Python</span>
-                        <span class="skill-level">95%</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-width="95"></div>
-                    </div>
-                </div>
-
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <span class="skill-name">ROS / ROS2</span>
-                        <span class="skill-level">90%</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-width="90"></div>
-                    </div>
-                </div>
-
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <span class="skill-name">路径规划算法</span>
-                        <span class="skill-level">90%</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-width="90"></div>
-                    </div>
-                </div>
-
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <span class="skill-name">机械臂运动学/动力学</span>
-                        <span class="skill-level">88%</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-width="88"></div>
-                    </div>
-                </div>
-
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <span class="skill-name">运动控制理论</span>
-                        <span class="skill-level">85%</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-width="85"></div>
-                    </div>
-                </div>
-
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <span class="skill-name">SLAM / 定位导航</span>
-                        <span class="skill-level">85%</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-width="85"></div>
-                    </div>
-                </div>
-
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <span class="skill-name">轨迹规划 / MoveIt</span>
-                        <span class="skill-level">82%</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-width="82"></div>
-                    </div>
-                </div>
-
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <span class="skill-name">仿真工具 (Gazebo/Matlab)</span>
-                        <span class="skill-level">80%</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-width="80"></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 学习经历 -->
-        <section class="section">
-            <h2>📚 研究与实践</h2>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-date">2024 - 至今</div>
-                    <div class="timeline-content">
-                        <h3>机器人算法工程师</h3>
-                        <p>深入研究移动机器人和机械臂的控制规划算法，参与多个实际项目的算法开发与优化。通过博客分享技术经验，与机器人领域同行交流学习。</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-date">2023</div>
-                    <div class="timeline-content">
-                        <h3>机械臂技术深化</h3>
-                        <p>专注于机械臂运动学/动力学建模、轨迹规划与优化、力控制等技术。掌握 MoveIt 框架，实现复杂场景下的机械臂操作任务。</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-date">2022</div>
-                    <div class="timeline-content">
-                        <h3>ROS/ROS2 系统开发</h3>
-                        <p>深入学习 ROS/ROS2 机器人操作系统，掌握导航框架、SLAM 技术。参与自主导航机器人项目，实现路径规划与局部避障功能。</p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-date">2021</div>
-                    <div class="timeline-content">
-                        <h3>机器人学基础</h3>
-                        <p>系统学习机器人学基础理论，包括运动学、动力学、控制理论。掌握 C++、Python 编程，熟悉 Gazebo 仿真环境。</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 联系方式 -->
-        <section class="section">
-            <h2>📬 联系方式</h2>
-            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
-                欢迎与我交流技术、讨论项目或者只是打个招呼！
-            </p>
-
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
-                <a href="https://github.com/SongQ-Young" target="_blank"
-                   style="display: flex; align-items: center; gap: 1rem; padding: 1.5rem; background: var(--tag-bg);
-                          border-radius: 8px; text-decoration: none; color: var(--text-color); transition: all 0.3s ease;">
-                    <span style="font-size: 2rem;">📱</span>
-                    <div>
-                        <div style="font-weight: 600; margin-bottom: 0.25rem;">GitHub</div>
-                        <div style="font-size: 0.9rem; color: var(--text-secondary);">@SongQ-Young</div>
-                    </div>
-                </a>
-
-                <a href="mailto:your-email@example.com"
-                   style="display: flex; align-items: center; gap: 1rem; padding: 1.5rem; background: var(--tag-bg);
-                          border-radius: 8px; text-decoration: none; color: var(--text-color); transition: all 0.3s ease;">
-                    <span style="font-size: 2rem;">✉️</span>
-                    <div>
-                        <div style="font-weight: 600; margin-bottom: 0.25rem;">Email</div>
-                        <div style="font-size: 0.9rem; color: var(--text-secondary);">your-email@example.com</div>
-                    </div>
-                </a>
-
-                <a href="#" target="_blank"
-                   style="display: flex; align-items: center; gap: 1rem; padding: 1.5rem; background: var(--tag-bg);
-                          border-radius: 8px; text-decoration: none; color: var(--text-color); transition: all 0.3s ease;">
-                    <span style="font-size: 2rem;">🐦</span>
-                    <div>
-                        <div style="font-weight: 600; margin-bottom: 0.25rem;">Twitter</div>
-                        <div style="font-size: 0.9rem; color: var(--text-secondary);">@YourTwitter</div>
-                    </div>
-                </a>
-
-                <a href="#" target="_blank"
-                   style="display: flex; align-items: center; gap: 1rem; padding: 1.5rem; background: var(--tag-bg);
-                          border-radius: 8px; text-decoration: none; color: var(--text-color); transition: all 0.3s ease;">
-                    <span style="font-size: 2rem;">💼</span>
-                    <div>
-                        <div style="font-weight: 600; margin-bottom: 0.25rem;">LinkedIn</div>
-                        <div style="font-size: 0.9rem; color: var(--text-secondary);">Your LinkedIn</div>
-                    </div>
-                </a>
-            </div>
-        </section>
-
-        <!-- 关于本站 -->
-        <section class="section">
-            <h2>🌐 关于本站</h2>
-            <p style="font-size: 1rem; line-height: 1.8; color: var(--text-color); margin-bottom: 1rem;">
-                本站使用 <strong>GitHub Pages</strong> 搭建，专注于分享<strong>机器人控制规划算法</strong>相关的技术文章。所有文章均包含完整代码实现和实战经验，完全开源。
-            </p>
-
-            <div style="background: var(--tag-bg); padding: 1.5rem; border-radius: 8px; margin-top: 1.5rem;">
-                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">📚 内容特色</h3>
-                <ul style="list-style: none; padding: 0;">
-                    <li style="padding: 0.5rem 0; color: var(--text-color);">✅ 理论与实践结合的技术文章</li>
-                    <li style="padding: 0.5rem 0; color: var(--text-color);">✅ 完整的C++/Python代码实现</li>
-                    <li style="padding: 0.5rem 0; color: var(--text-color);">✅ ROS/ROS2集成方案</li>
-                    <li style="padding: 0.5rem 0; color: var(--text-color);">✅ 实际项目调试经验</li>
-                    <li style="padding: 0.5rem 0; color: var(--text-color);">✅ 算法性能对比分析</li>
-                    <li style="padding: 0.5rem 0; color: var(--text-color);">✅ 响应式设计 & 深色模式</li>
-                </ul>
-            </div>
-
-            <div style="margin-top: 1.5rem; text-align: center;">
-                <a href="https://github.com/SongQ-Young/SongQ-Young.github.io" target="_blank"
-                   style="display: inline-block; padding: 0.75rem 2rem; background: var(--primary-color);
-                          color: white; text-decoration: none; border-radius: 6px; font-weight: 600;
-                          transition: all 0.3s ease;">
-                    查看源码 →
-                </a>
-            </div>
-        </section>
-
-        <!-- 支持我 -->
-        <section class="section">
-            <h2>☕ 支持我</h2>
-            <p style="font-size: 1rem; line-height: 1.8; color: var(--text-color); margin-bottom: 1.5rem;">
-                如果你觉得我的文章对你有帮助，可以通过以下方式支持我：
-            </p>
-            <ul style="list-style: none; padding: 0;">
-                <li style="padding: 0.5rem 0; color: var(--text-color);">⭐ 给我的 GitHub 项目点个 Star</li>
-                <li style="padding: 0.5rem 0; color: var(--text-color);">📢 分享我的文章给你的朋友</li>
-                <li style="padding: 0.5rem 0; color: var(--text-color);">💬 在文章下方留言互动</li>
-                <li style="padding: 0.5rem 0; color: var(--text-color);">🐛 提交 Issues 或 Pull Requests</li>
-            </ul>
-        </section>
+<body class="editorial">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="shell masthead">
+      <a class="site-name" href="index.html">SongQ-Young</a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="archive.html">文章</a>
+        <a href="projects.html">项目</a>
+        <a href="about.html" aria-current="page">关于</a>
+      </nav>
     </div>
-
-    <!-- 页脚 -->
-    <footer>
-        <p>&copy; 2024 SongQ-Young. All rights reserved.</p>
-        <div class="footer-links">
-            <a href="https://github.com/SongQ-Young" target="_blank">GitHub</a>
-            <a href="rss.xml">RSS</a>
-            <a href="#">隐私政策</a>
-            <a href="#">使用条款</a>
-        </div>
-        <p style="margin-top: 1rem;">Powered by GitHub Pages ❤️</p>
-    </footer>
-
-    <!-- 返回顶部按钮 -->
-    <button id="back-to-top" class="back-to-top">↑</button>
-
-    <!-- JavaScript -->
-    <script src="js/main.js"></script>
+  </header>
+  <main id="main" class="shell" tabindex="-1">
+    <section class="page-intro" aria-labelledby="page-title">
+      <p class="eyebrow" lang="en">About</p>
+      <h1 id="page-title">关于</h1>
+      <p class="lede">你好，我是 SongQ-Young。这是我的个人博客。</p>
+    </section>
+    <section class="prose" aria-labelledby="about-site">
+      <h2 id="about-site">关于这个站</h2>
+      <p>我在这里写文章，也整理做过的项目。写下来，是为了下次遇到同样的问题，还能找到当时怎么做、为什么这么做。</p>
+      <p>如果是第一次来，可以从<a href="archive.html">文章</a>开始读，或者去<a href="projects.html">项目</a>看看。公开代码放在 <a href="https://github.com/SongQ-Young">GitHub</a>。</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>SongQ-Young</span>
+      <nav class="footer-links" aria-label="页脚导航">
+        <a href="rss.xml">RSS</a>
+        <a href="https://github.com/SongQ-Young">GitHub</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

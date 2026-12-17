@@ -1,204 +1,181 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="SongQ-Young 博客的所有技术标签 - 机器人控制、路径规划、SLAM、ROS">
-    <title>标签 - SongQ-Young - 机器人控制规划算法工程师</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>按主题浏览 | SongQ-Young</title>
+  <meta name="description" content="从一个主题读起。同一篇文章可能出现在多个相关主题下。">
+  <link rel="stylesheet" href="css/editorial.css">
+  <link rel="alternate" type="application/rss+xml" title="SongQ-Young 博客订阅" href="rss.xml">
 </head>
-<body>
-    <!-- 导航栏 -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="index.html" class="nav-brand gradient-text">SongQ-Young</a>
-            <ul class="nav-menu">
-                <li><a href="index.html" class="nav-link">首页</a></li>
-                <li><a href="projects.html" class="nav-link">项目</a></li>
-                <li><a href="archive.html" class="nav-link">归档</a></li>
-                <li><a href="tags.html" class="nav-link active">标签</a></li>
-                <li><a href="about.html" class="nav-link">关于</a></li>
-                <li><button id="theme-toggle" class="theme-toggle">🌙 深色</button></li>
-            </ul>
-            <button class="mobile-menu-btn">☰</button>
-        </div>
-    </nav>
-
-    <!-- 页面标题 -->
-    <section class="hero">
-        <div class="container">
-            <h1 class="wave">🏷️ 标签云</h1>
-            <p>按标签浏览所有文章</p>
-        </div>
-    </section>
-
-    <!-- 主内容区 -->
-    <div class="container">
-        <!-- 标签统计 -->
-        <section class="section hover-card">
-            <h2>📊 标签统计</h2>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 2rem; margin-top: 2rem;">
-                <div style="text-align: center;">
-                    <div style="font-size: 3rem; font-weight: bold; color: var(--primary-color);" class="pulse">9</div>
-                    <div style="color: var(--text-secondary);">核心标签</div>
-                </div>
-                <div style="text-align: center;">
-                    <div style="font-size: 3rem; font-weight: bold; color: var(--primary-color);" class="pulse">15</div>
-                    <div style="color: var(--text-secondary);">技术文章</div>
-                </div>
-                <div style="text-align: center;">
-                    <div style="font-size: 3rem; font-weight: bold; color: var(--primary-color);" class="pulse">2.8</div>
-                    <div style="color: var(--text-secondary);">平均标签/文章</div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 热门标签 -->
-        <section class="section hover-card">
-            <h2>🔥 热门标签</h2>
-            <div class="tag-cloud">
-                <a href="#" class="tag-cloud-item" style="font-size: 1.5rem;">
-                    路径规划
-                    <span class="tag-count">6</span>
-                </a>
-                <a href="#" class="tag-cloud-item" style="font-size: 1.4rem;">
-                    ROS
-                    <span class="tag-count">5</span>
-                </a>
-                <a href="#" class="tag-cloud-item" style="font-size: 1.3rem;">
-                    运动控制
-                    <span class="tag-count">4</span>
-                </a>
-                <a href="#" class="tag-cloud-item" style="font-size: 1.2rem;">
-                    SLAM
-                    <span class="tag-count">3</span>
-                </a>
-                <a href="#" class="tag-cloud-item" style="font-size: 1.2rem;">
-                    机械臂
-                    <span class="tag-count">3</span>
-                </a>
-                <a href="#" class="tag-cloud-item" style="font-size: 1.1rem;">
-                    算法优化
-                    <span class="tag-count">3</span>
-                </a>
-                <a href="#" class="tag-cloud-item" style="font-size: 1rem;">
-                    仿真
-                    <span class="tag-count">2</span>
-                </a>
-                <a href="#" class="tag-cloud-item" style="font-size: 1rem;">
-                    导航
-                    <span class="tag-count">2</span>
-                </a>
-                <a href="#" class="tag-cloud-item" style="font-size: 0.95rem;">
-                    ROS2
-                    <span class="tag-count">2</span>
-                </a>
-            </div>
-        </section>
-
-        <!-- 按分类浏览 -->
-        <section class="section hover-card">
-            <h2>📂 按分类浏览</h2>
-
-            <!-- 编程语言 -->
-            <div style="margin-bottom: 2rem;">
-                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">💻 编程语言</h3>
-                <div class="tags">
-                    <a href="#" class="tag">C++ (12)</a>
-                    <a href="#" class="tag">Python (8)</a>
-                    <a href="#" class="tag">MATLAB (3)</a>
-                </div>
-            </div>
-
-            <!-- 机器人框架 -->
-            <div style="margin-bottom: 2rem;">
-                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">🤖 机器人框架</h3>
-                <div class="tags">
-                    <a href="#" class="tag">ROS (5)</a>
-                    <a href="#" class="tag">ROS2 (2)</a>
-                    <a href="#" class="tag">MoveIt (2)</a>
-                    <a href="#" class="tag">Navigation Stack (2)</a>
-                </div>
-            </div>
-
-            <!-- 技术领域 -->
-            <div style="margin-bottom: 2rem;">
-                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">🛠️ 技术领域</h3>
-                <div class="tags">
-                    <a href="#" class="tag">路径规划 (6)</a>
-                    <a href="#" class="tag">运动控制 (4)</a>
-                    <a href="#" class="tag">SLAM (3)</a>
-                    <a href="#" class="tag">机械臂 (3)</a>
-                    <a href="#" class="tag">算法优化 (3)</a>
-                </div>
-            </div>
-
-            <!-- 工具与仿真 -->
-            <div style="margin-bottom: 2rem;">
-                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">⚙️ 工具与仿真</h3>
-                <div class="tags">
-                    <a href="#" class="tag">Gazebo (2)</a>
-                    <a href="#" class="tag">仿真 (2)</a>
-                    <a href="#" class="tag">激光雷达 (2)</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- 最新标签文章 -->
-        <section class="section hover-card">
-            <h2>📝 路径规划 相关文章</h2>
-            <ul class="posts">
-                <li class="post-item">
-                    <div class="post-date">2024-12-15</div>
-                    <h3><a href="posts/a-star-optimization.html">A*算法在移动机器人路径规划中的优化</a></h3>
-                    <p class="post-description">深入探讨A*算法的原理及其在实际机器人路径规划中的应用，包括启发式函数设计、动态障碍物处理以及性能优化技巧。</p>
-                    <div class="tags">
-                        <span class="tag">路径规划</span>
-                        <span class="tag">A*算法</span>
-                        <span class="tag">算法优化</span>
-                    </div>
-                </li>
-
-                <li class="post-item">
-                    <div class="post-date">2024-11-15</div>
-                    <h3><a href="posts/dynamic-window-approach.html">动态窗口法(DWA)局部路径规划实战</a></h3>
-                    <p class="post-description">介绍DWA算法的速度采样、轨迹评估和避障策略。分享在狭窄空间和动态环境下的参数调优经验与实际案例。</p>
-                    <div class="tags">
-                        <span class="tag">局部规划</span>
-                        <span class="tag">DWA</span>
-                        <span class="tag">避障</span>
-                    </div>
-                </li>
-
-                <li class="post-item">
-                    <div class="post-date">2024-10-05</div>
-                    <h3><a href="#">Hybrid A*混合路径规划算法实战</a></h3>
-                    <p class="post-description">结合A*和曲线拟合的Hybrid A*算法，专为车辆类机器人设计，考虑运动学约束的全局路径规划。</p>
-                    <div class="tags">
-                        <span class="tag">路径规划</span>
-                        <span class="tag">Hybrid A*</span>
-                        <span class="tag">算法优化</span>
-                    </div>
-                </li>
-            </ul>
-        </section>
+<body class="editorial">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="shell masthead">
+      <a class="site-name" href="index.html">SongQ-Young</a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="archive.html" aria-current="page">文章</a>
+        <a href="projects.html">项目</a>
+        <a href="about.html">关于</a>
+      </nav>
     </div>
-
-    <!-- 页脚 -->
-    <footer>
-        <p>&copy; 2024 SongQ-Young. All rights reserved.</p>
-        <div class="footer-links">
-            <a href="https://github.com/SongQ-Young" target="_blank">GitHub</a>
-            <a href="rss.xml">RSS</a>
-            <a href="#">隐私政策</a>
-            <a href="#">使用条款</a>
-        </div>
-        <p style="margin-top: 1rem;">Powered by GitHub Pages ❤️</p>
-    </footer>
-
-    <!-- 返回顶部按钮 -->
-    <button id="back-to-top" class="back-to-top">↑</button>
-
-    <script src="js/main.js"></script>
+  </header>
+  <main class="shell" id="main">
+    <section class="page-intro" aria-labelledby="page-title">
+      <p class="eyebrow">TOPICS / 02</p>
+      <h1 id="page-title">按主题浏览</h1>
+      <p class="lede">从一个主题读起。同一篇文章可能出现在多个相关主题下。</p>
+    </section>
+    <nav class="site-nav topic-nav" aria-label="跳到主题">
+      <a href="#planning">路径规划（3）</a>
+      <a href="#control">运动控制（2）</a>
+      <a href="#localization">定位与 SLAM（1）</a>
+      <a href="#ros">ROS 与导航（2）</a>
+      <a href="#algorithms">算法笔记（1）</a>
+      <a href="#frontend">前端与建站（4）</a>
+    </nav>
+    <section class="section archive-group" id="planning" aria-labelledby="planning-title">
+      <h2 id="planning-title">路径规划</h2>
+      <p class="lede">A* 搜索、局部轨迹评估与避障。</p>
+      <ul class="post-list">
+        <li class="post-row">
+          <time class="post-date" datetime="2024-12-15">2024-12-15</time>
+          <div class="post-copy">
+            <h3><a href="posts/a-star-optimization.html">A*算法在移动机器人路径规划中的优化</a></h3>
+            <p>从启发式函数入手，讨论 A* 如何在障碍环境中搜索并优化路径。</p>
+          </div>
+        </li>
+        <li class="post-row">
+          <time class="post-date" datetime="2024-11-15">2024-11-15</time>
+          <div class="post-copy">
+            <h3><a href="posts/dynamic-window-approach.html">动态窗口法(DWA)局部路径规划实战</a></h3>
+            <p>通过采样候选速度、预测轨迹并评分，解释移动机器人如何局部避障。</p>
+            <p class="post-meta"><a href="tags.html#control">运动控制</a></p>
+          </div>
+        </li>
+        <li class="post-row">
+          <time class="post-date" datetime="2024-10-30">2024-10-30</time>
+          <div class="post-copy">
+            <h3><a href="posts/ros2-nav2-guide.html">ROS2 Navigation Stack深度解析</a></h3>
+            <p>梳理 ROS 2 Nav2 的核心模块，从行为树到规划器和控制器插件。</p>
+            <p class="post-meta"><a href="tags.html#ros">ROS 与导航</a></p>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section class="section archive-group" id="control" aria-labelledby="control-title">
+      <h2 id="control-title">运动控制</h2>
+      <p class="lede">从预测未来状态到轨迹跟踪。</p>
+      <ul class="post-list">
+        <li class="post-row">
+          <time class="post-date" datetime="2024-12-08">2024-12-08</time>
+          <div class="post-copy">
+            <h3><a href="posts/mpc-controller.html">模型预测控制(MPC)在自主导航中的应用</a></h3>
+            <p>先预测未来状态，再用滚动优化完成轨迹跟踪；文中附有控制器实现示例。</p>
+            <p class="post-meta"><a href="tags.html#ros">ROS 与导航</a></p>
+          </div>
+        </li>
+        <li class="post-row">
+          <time class="post-date" datetime="2024-11-15">2024-11-15</time>
+          <div class="post-copy">
+            <h3><a href="posts/dynamic-window-approach.html">动态窗口法(DWA)局部路径规划实战</a></h3>
+            <p>通过采样候选速度、预测轨迹并评分，解释移动机器人如何局部避障。</p>
+            <p class="post-meta"><a href="tags.html#planning">路径规划</a></p>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section class="section archive-group" id="localization" aria-labelledby="localization-title">
+      <h2 id="localization-title">定位与 SLAM</h2>
+      <p class="lede">激光雷达、建图与定位。</p>
+      <ul class="post-list">
+        <li class="post-row">
+          <time class="post-date" datetime="2024-11-28">2024-11-28</time>
+          <div class="post-copy">
+            <h3><a href="posts/slam-localization.html">基于激光雷达的SLAM定位技术详解</a></h3>
+            <p>从点云配准和闭环检测出发，介绍 Cartographer、LOAM 等方案。</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section class="section archive-group" id="ros" aria-labelledby="ros-title">
+      <h2 id="ros-title">ROS 与导航</h2>
+      <p class="lede">ROS 2 导航框架和自主导航实践。</p>
+      <ul class="post-list">
+        <li class="post-row">
+          <time class="post-date" datetime="2024-12-08">2024-12-08</time>
+          <div class="post-copy">
+            <h3><a href="posts/mpc-controller.html">模型预测控制(MPC)在自主导航中的应用</a></h3>
+            <p>先预测未来状态，再用滚动优化完成轨迹跟踪；文中附有控制器实现示例。</p>
+            <p class="post-meta"><a href="tags.html#control">运动控制</a></p>
+          </div>
+        </li>
+        <li class="post-row">
+          <time class="post-date" datetime="2024-10-30">2024-10-30</time>
+          <div class="post-copy">
+            <h3><a href="posts/ros2-nav2-guide.html">ROS2 Navigation Stack深度解析</a></h3>
+            <p>梳理 ROS 2 Nav2 的核心模块，从行为树到规划器和控制器插件。</p>
+            <p class="post-meta"><a href="tags.html#planning">路径规划</a></p>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section class="section archive-group" id="algorithms" aria-labelledby="algorithms-title">
+      <h2 id="algorithms-title">算法笔记</h2>
+      <p class="lede">用具体问题理解常见算法。</p>
+      <ul class="post-list">
+        <li class="post-row">
+          <time class="post-date" datetime="2024-11-05">2024-11-05</time>
+          <div class="post-copy">
+            <h3><a href="posts/algorithm-dp.html">算法学习笔记：动态规划</a></h3>
+            <p>从状态定义和转移方程入手，分析背包等经典问题。</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section class="section archive-group" id="frontend" aria-labelledby="frontend-title">
+      <h2 id="frontend-title">前端与建站</h2>
+      <p class="lede">博客搭建、浏览器和 Web 开发。</p>
+      <ul class="post-list">
+        <li class="post-row">
+          <time class="post-date" datetime="2024-11-13">2024-11-13</time>
+          <div class="post-copy">
+            <h3><a href="posts/how-to-build-blog.html">如何搭建个人博客</a></h3>
+            <p>用 GitHub Pages 从零搭建静态博客并发布内容。</p>
+          </div>
+        </li>
+        <li class="post-row">
+          <time class="post-date" datetime="2024-11-10">2024-11-10</time>
+          <div class="post-copy">
+            <h3><a href="posts/javascript-async.html">JavaScript 异步编程深入理解</a></h3>
+            <p>通过 Promise 和 async/await 示例理解异步代码的执行与错误处理。</p>
+          </div>
+        </li>
+        <li class="post-row">
+          <time class="post-date" datetime="2024-11-01">2024-11-01</time>
+          <div class="post-copy">
+            <h3><a href="posts/react-hooks.html">React Hooks 实战指南</a></h3>
+            <p>围绕 useState、useEffect 和 useContext 介绍组件状态与副作用。</p>
+          </div>
+        </li>
+        <li class="post-row">
+          <time class="post-date" datetime="2024-10-28">2024-10-28</time>
+          <div class="post-copy">
+            <h3><a href="posts/frontend-performance.html">前端性能优化实践</a></h3>
+            <p>讨论代码分割、按需加载和缓存等改善页面加载表现的方法。</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>SongQ-Young · 技术笔记</span>
+      <nav class="footer-links" aria-label="页脚链接">
+        <a href="https://github.com/SongQ-Young">GitHub</a>
+        <a href="rss.xml">RSS 订阅</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>
