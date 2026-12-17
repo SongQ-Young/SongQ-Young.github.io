@@ -22,18 +22,20 @@ document.addEventListener('DOMContentLoaded', function() {
     initSyntaxHighlight();
     initShareButtons();
     initViewCounter();
-    initParticleNetwork();
+    if (!document.body.classList.contains('editorial-article')) initParticleNetwork();
 });
 
 // 1. 主题切换功能
 function initTheme() {
     const themeToggle = document.getElementById('theme-toggle');
-    const savedTheme = localStorage.getItem('theme') || 'light';
-
-    if (savedTheme === 'dark') {
-        document.documentElement.setAttribute('data-theme', 'dark');
-        if (themeToggle) themeToggle.textContent = '☀️ 浅色';
-    }
+    const defaultTheme = document.body.classList.contains('editorial-article') ? 'dark' : 'light';
+    let savedTheme = defaultTheme;
+    try {
+        const stored = localStorage.getItem('theme');
+        if (stored === 'dark' || stored === 'light') savedTheme = stored;
+    } catch {}
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    if (themeToggle) themeToggle.textContent = savedTheme === 'dark' ? '☀️ 浅色' : '🌙 深色';
 
     if (themeToggle) {
         themeToggle.addEventListener('click', function() {
@@ -41,7 +43,7 @@ function initTheme() {
             const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
 
             document.documentElement.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
+            try { localStorage.setItem('theme', newTheme); } catch {}
 
             themeToggle.textContent = newTheme === 'dark' ? '☀️ 浅色' : '🌙 深色';
         });
@@ -426,9 +428,12 @@ function initTableOfContents() {
     if (headings.length < 3) return; // 标题太少不生成目录
 
     // 创建目录容器
-    const tocContainer = document.createElement('div');
+    const readingRoom = document.body.classList.contains('editorial-article');
+    const tocContainer = document.createElement(readingRoom ? 'details' : 'div');
     tocContainer.className = 'toc-container';
-    tocContainer.innerHTML = '<h3>📑 目录</h3><nav class="toc"></nav>';
+    tocContainer.innerHTML = readingRoom
+        ? '<summary>本文目录</summary><nav class="toc" aria-label="本文目录"></nav>'
+        : '<h3>📑 目录</h3><nav class="toc"></nav>';
 
     const toc = tocContainer.querySelector('.toc');
     const tocList = document.createElement('ul');
@@ -446,7 +451,12 @@ function initTableOfContents() {
         a.textContent = heading.textContent;
         a.addEventListener('click', function(e) {
             e.preventDefault();
-            heading.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (readingRoom) {
+                heading.tabIndex = -1;
+                heading.focus({ preventScroll: true });
+            }
+            heading.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'start' });
 
             // 更新URL
             history.pushState(null, null, `#${id}`);
