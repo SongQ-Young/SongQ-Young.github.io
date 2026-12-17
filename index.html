@@ -1,291 +1,28 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="SongQ-Young 的技术博客 - 机器人控制规划算法工程师，分享路径规划、运动控制、SLAM与ROS开发经验">
-    <meta name="keywords" content="机器人, 路径规划, 运动控制, SLAM, ROS, A*算法, MPC, DWA, 自主导航, 移动机器人">
-    <meta name="author" content="SongQ-Young">
-    <title>SongQ-Young - 机器人控制规划算法工程师</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="rss.xml">
-</head>
-<body>
-    <!-- 粒子背景 -->
-    <div id="particles-js"></div>
-
-    <!-- 导航栏 -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="index.html" class="nav-brand">SongQ-Young</a>
-
-            <ul class="nav-menu">
-                <li><a href="index.html" class="nav-link active">首页</a></li>
-                <li><a href="projects.html" class="nav-link">项目</a></li>
-                <li><a href="archive.html" class="nav-link">归档</a></li>
-                <li><a href="tags.html" class="nav-link">标签</a></li>
-                <li><a href="about.html" class="nav-link">关于</a></li>
-                <li><button id="theme-toggle" class="theme-toggle">🌙 深色</button></li>
-            </ul>
-
-            <button class="mobile-menu-btn">☰</button>
-        </div>
-    </nav>
-
-    <!-- 页面标题 -->
-    <section class="hero">
-        <div class="container">
-            <h1 class="gradient-text wave">SongQ-Young</h1>
-            <p class="hero-subtitle">机器人控制 <span class="glow">·</span> 路径规划 <span class="glow">·</span> 算法优化</p>
-            <div class="social-links">
-                <a href="https://github.com/SongQ-Young" target="_blank" class="social-btn">
-                    <span>📱</span> GitHub
-                </a>
-                <a href="mailto:your-email@example.com" class="social-btn">
-                    <span>✉️</span> Email
-                </a>
-                <a href="rss.xml" onclick="copyRSSLink(); return false;" class="social-btn">
-                    <span>📡</span> RSS 订阅
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- 主内容区 -->
-    <div class="container">
-        <!-- 搜索和过滤 -->
-        <div class="search-container">
-            <div class="search-wrapper">
-                <div class="search-icon">🔍</div>
-                <input type="text" id="search-input" class="search-input" placeholder="搜索文章标题、内容或标签...">
-                <button id="search-btn" class="search-btn">搜索</button>
-            </div>
-
-            <div class="tags-filter">
-                <span class="filter-label">筛选：</span>
-                <span class="tag-filter active" data-tag="all">全部</span>
-                <span class="tag-filter" data-tag="路径规划">路径规划</span>
-                <span class="tag-filter" data-tag="运动控制">运动控制</span>
-                <span class="tag-filter" data-tag="SLAM">SLAM</span>
-                <span class="tag-filter" data-tag="ROS">ROS</span>
-                <span class="tag-filter" data-tag="算法优化">算法优化</span>
-            </div>
-        </div>
-
-        <!-- 个人简介 -->
-        <section class="section about-card">
-            <h2>👋 个人简介</h2>
-                <p>
-                    欢迎来到我的技术博客！我是一名<strong>机器人控制规划算法工程师</strong>，专注于<strong>移动机器人</strong>和<strong>机械臂</strong>两大技术领域。
-                </p>
-                <p>
-                    <strong>移动机器人方向</strong>：路径规划算法（A*、RRT、Hybrid A*）、自主导航系统、SLAM定位、局部避障控制。<br>
-                    <strong>机械臂方向</strong>：运动学/动力学建模、轨迹规划、力控制、视觉伺服、多机器人协同。
-                </p>
-                <p>
-                    在这里，我会分享机器人学、控制理论、规划算法的学习笔记与实践经验，以及在实际项目中遇到的技术挑战与解决方案。希望能与同行交流学习，共同进步。
-                </p>
-                <div class="about-highlights">
-                    <div class="highlight-item">
-                        <span class="highlight-icon">🚗</span>
-                        <span>移动机器人</span>
-                    </div>
-                    <div class="highlight-item">
-                        <span class="highlight-icon">🦾</span>
-                        <span>机械臂控制</span>
-                    </div>
-                    <div class="highlight-item">
-                        <span class="highlight-icon">🎯</span>
-                        <span>算法优化</span>
-                    </div>
-                </div>
-        </section>
-
-        <!-- 技能展示 -->
-        <section class="section skills-card">
-                <h2>💻 技能栈</h2>
-                <div class="skills-grid">
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <span class="skill-name">C++ / Python</span>
-                        <span class="skill-level">95%</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-width="95"></div>
-                    </div>
-                </div>
-
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <span class="skill-name">ROS / ROS2</span>
-                        <span class="skill-level">90%</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-width="90"></div>
-                    </div>
-                </div>
-
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <span class="skill-name">路径规划算法</span>
-                        <span class="skill-level">90%</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-width="90"></div>
-                    </div>
-                </div>
-
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <span class="skill-name">运动控制理论</span>
-                        <span class="skill-level">85%</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-width="85"></div>
-                    </div>
-                </div>
-
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <span class="skill-name">机械臂运动学/动力学</span>
-                        <span class="skill-level">88%</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-width="88"></div>
-                    </div>
-                </div>
-
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <span class="skill-name">SLAM / 定位导航</span>
-                        <span class="skill-level">85%</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-width="85"></div>
-                    </div>
-                </div>
-
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <span class="skill-name">轨迹规划 / MoveIt</span>
-                        <span class="skill-level">82%</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-width="82"></div>
-                    </div>
-                </div>
-
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <span class="skill-name">仿真工具 (Gazebo/Matlab)</span>
-                        <span class="skill-level">80%</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-width="80"></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 最新文章 -->
-        <section class="section articles-section">
-            <div class="section-header">
-                <h2>📝 最新文章</h2>
-                <a href="archive.html" class="view-all-btn">查看全部 →</a>
-            </div>
-            <div class="posts-grid">
-                <article class="post-card">
-                    <div class="post-card-header">
-                        <span class="post-badge">新</span>
-                        <span class="post-date">2024-12-15</span>
-                    </div>
-                    <h3><a href="posts/a-star-optimization.html">A*算法在移动机器人路径规划中的优化</a></h3>
-                    <p class="post-description">深入探讨A*算法的原理及其在实际机器人路径规划中的应用，包括启发式函数设计、动态障碍物处理以及性能优化技巧。</p>
-                    <div class="post-card-footer">
-                        <div class="tags">
-                            <span class="tag">路径规划</span>
-                            <span class="tag">A*算法</span>
-                            <span class="tag">优化</span>
-                        </div>
-                        <span class="read-more">阅读 →</span>
-                    </div>
-                </article>
-
-                <article class="post-card">
-                    <div class="post-card-header">
-                        <span class="post-badge hot">热</span>
-                        <span class="post-date">2024-12-08</span>
-                    </div>
-                    <h3><a href="posts/mpc-controller.html">模型预测控制(MPC)在自主导航中的应用</a></h3>
-                    <p class="post-description">详解MPC控制器的数学原理、实现方法以及在移动机器人轨迹跟踪中的实战应用。包含完整的C++代码实现和ROS集成方案。</p>
-                    <div class="post-card-footer">
-                        <div class="tags">
-                            <span class="tag">运动控制</span>
-                            <span class="tag">MPC</span>
-                            <span class="tag">ROS</span>
-                        </div>
-                        <span class="read-more">阅读 →</span>
-                    </div>
-                </article>
-
-                <article class="post-card">
-                    <div class="post-card-header">
-                        <span class="post-date">2024-11-28</span>
-                    </div>
-                    <h3><a href="posts/slam-localization.html">基于激光雷达的SLAM定位技术详解</a></h3>
-                    <p class="post-description">从传感器融合到闭环检测，系统介绍2D/3D SLAM的关键技术。重点分析Cartographer和LOAM算法的实现原理与调试技巧。</p>
-                    <div class="post-card-footer">
-                        <div class="tags">
-                            <span class="tag">SLAM</span>
-                            <span class="tag">定位</span>
-                            <span class="tag">激光雷达</span>
-                        </div>
-                        <span class="read-more">阅读 →</span>
-                    </div>
-                </article>
-
-                <article class="post-card">
-                    <div class="post-card-header">
-                        <span class="post-date">2024-11-15</span>
-                    </div>
-                    <h3><a href="posts/dynamic-window-approach.html">动态窗口法(DWA)局部路径规划实战</a></h3>
-                    <p class="post-description">介绍DWA算法的速度采样、轨迹评估和避障策略。分享在狭窄空间和动态环境下的参数调优经验与实际案例。</p>
-                    <div class="post-card-footer">
-                        <div class="tags">
-                            <span class="tag">局部规划</span>
-                            <span class="tag">DWA</span>
-                            <span class="tag">避障</span>
-                        </div>
-                        <span class="read-more">阅读 →</span>
-                    </div>
-                </article>
-
-                <article class="post-card">
-                    <div class="post-card-header">
-                        <span class="post-date">2024-10-30</span>
-                    </div>
-                    <h3><a href="posts/ros2-nav2-guide.html">ROS2 Navigation Stack深度解析</a></h3>
-                    <p class="post-description">全面解析ROS2 Nav2导航框架的架构设计、核心插件以及自定义规划器的开发流程。附带完整的仿真环境搭建教程。</p>
-                    <div class="post-card-footer">
-                        <div class="tags">
-                            <span class="tag">ROS2</span>
-                            <span class="tag">导航</span>
-                            <span class="tag">框架</span>
-                        </div>
-                        <span class="read-more">阅读 →</span>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- 评论区 -->
-        <section class="section comments-section">
-            <h2>💬 评论</h2>
-            <p style="color: var(--text-secondary); margin-bottom: 1rem;">
-                欢迎在下方留言讨论。评论功能由 GitHub Issues 提供支持。
-            </p>
-            <!-- Giscus 评论系统 -->
-            <script src="https://giscus.app/client.js"
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SongQ-Young · 机器人控制与路径规划</title><meta name="description" content="SongQ-Young 的机器人技术笔记：路径规划、运动控制、SLAM 与 ROS。"><link rel="alternate" type="application/rss+xml" title="RSS 订阅" href="rss.xml">
+<style>
+:root{color-scheme:light;--paper:#f4f5ec;--ink:#1c2923;--muted:#485a50;--line:#bac5b8;--accent:#1e6343;--panel:#e8eee2;--hero:#18372b;--signal:#ccf27f}
+:root[data-theme=dark]{color-scheme:dark;--paper:#14231d;--ink:#edf3e7;--muted:#b2c4b7;--line:#4d6459;--accent:#cbf286;--panel:#20362c;--hero:#203f31}
+*{box-sizing:border-box} [hidden]{display:none!important} html{scroll-behavior:smooth} body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}a{color:inherit} a:hover{color:var(--accent)}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:4px}button,input{font:inherit;color:inherit}.wrap{width:min(1120px,calc(100% - 48px));margin:auto}.sitehead{border-bottom:1px solid var(--line)}nav{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{text-decoration:none;font-weight:760;white-space:nowrap}.brand span{color:var(--accent);font-family:monospace;margin-right:8px}.links{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px}.links a{text-decoration:none}.links [aria-current]{font-weight:730;color:var(--accent)}button{cursor:pointer}.theme,.filter{background:transparent;border:1px solid var(--line);border-radius:4px;padding:6px 12px}.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;padding:clamp(30px,5vw,62px) 0;align-items:center}.label{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.13em;color:var(--accent)}h1{font-size:clamp(32px,6vw,76px);letter-spacing:-.06em;line-height:1.05;margin:14px 0 18px}h2{font-size:clamp(23px,3vw,34px);line-height:1.2;margin:0}h3{font-size:19px;line-height:1.4;margin:0}.intro{font-size:clamp(16px,2vw,21px);color:var(--muted);max-width:32em}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.actions a{border:1px solid var(--line);padding:8px 15px;text-decoration:none;border-radius:4px}.actions a:first-child{background:var(--accent);color:var(--paper);border-color:var(--accent)}.diagram{background:var(--hero);color:#e5f4e5;border-radius:4px;margin:0;padding:14px}.diagram svg{width:100%;display:block}.diagram figcaption{padding:8px 6px 2px;font:12px/1.4 ui-monospace,monospace;letter-spacing:.08em;color:#d0ddc9}.track{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);margin-bottom:50px}.track div{padding:20px 14px 20px 0}.track div+div{border-left:1px solid var(--line);padding-left:18px}.track h2{font-size:17px;margin:6px 0}.track p{margin:0;color:var(--muted);font-size:14px}.section{margin-bottom:50px}.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:16px}.search{background:var(--panel);padding:14px;display:flex;align-items:center;flex-wrap:wrap;gap:8px}.search input{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:8px 10px;min-width:0;flex:1 0 160px}.filter[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--paper)}.status{font-size:.9rem;color:var(--muted);margin:9px 0}.article{border-top:1px solid var(--line);display:grid;grid-template-columns:110px 1fr auto;gap:16px;padding:17px 0}.article:last-child{border-bottom:1px solid var(--line)}time,small{color:var(--muted);font-family:ui-monospace,monospace}.article h3 a{text-decoration-thickness:1px;text-underline-offset:4px}.article p{font-size:.95rem;margin:6px 0 4px;color:var(--muted)}.arrow{color:var(--accent)}summary{cursor:pointer;font-weight:700}.footer{padding:20px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;color:var(--muted)}.skip{position:absolute;left:8px;top:-100px;padding:8px;background:var(--paper);z-index:2}.skip:focus{top:8px}@media(max-width:700px){.wrap{width:calc(100% - 32px)}.hero{grid-template-columns:1fr;gap:18px}.hero .diagram{max-width:600px}.track{grid-template-columns:1fr}.track div,.track div+div{border-left:0;padding:12px 0}.track div+div{border-top:1px solid var(--line)}nav{align-items:flex-start;padding:12px 0;flex-direction:column}.links{gap:7px 14px}.article{grid-template-columns:1fr auto;gap:5px 12px}.article time{grid-column:1/-1}.search input{flex-basis:100%}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body><a href="#main" class="skip">跳到内容</a>
+<header class="sitehead"><nav class="wrap" aria-label="主导航"><a class="brand" href="index.html"><span>◈</span>SongQ-Young</a><div class="links"><a href="index.html" aria-current="page">首页</a><a href="projects.html">项目</a><a href="archive.html">归档</a><a href="tags.html">标签</a><a href="about.html">关于</a><button class="theme" id="theme" type="button" hidden>切换主题</button></div></nav></header>
+<main class="wrap" id="main">
+<section class="hero"><div><p class="label">ROBOTICS / ENGINEERING NOTES</p><h1>SongQ-Young</h1><p class="intro">机器人控制与路径规划技术笔记，关注移动机器人自主导航与机械臂轨迹控制。</p><div class="actions"><a href="#articles">阅读技术笔记</a><a href="projects.html">浏览项目</a><a href="https://github.com/SongQ-Young">GitHub ↗</a></div></div>
+<figure class="diagram"><svg viewBox="0 0 520 300" role="img" aria-labelledby="plot-title"><title id="plot-title">机器人规划示意：路径从起点绕过障碍抵达目标</title><defs><pattern id="plot-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" stroke="#50705f" stroke-width="1" fill="none"/></pattern></defs><rect x="0" y="0" width="520" height="300" fill="url(#plot-grid)"/><g fill="#355745" stroke="#7f9b84"><rect x="160" y="115" width="100" height="58" rx="4"/><rect x="304" y="154" width="70" height="72" rx="4"/></g><path d="M46 234 C120 234 128 202 188 198 S285 206 295 136 S399 60 467 62" fill="none" stroke="#ccf27f" stroke-width="4"/><g fill="#ccf27f"><circle cx="46" cy="234" r="7"/><circle cx="467" cy="62" r="7"/></g><g fill="#e2efdf" font-family="monospace" font-size="15"><text x="43" y="267">START</text><text x="414" y="43">GOAL</text></g></svg><figcaption>FIG. 01 / 路径规划示意 · 非实验结果</figcaption></figure></section>
+<section class="track" aria-label="技术方向"><div><span class="label">01 / PLAN</span><h2>路径规划</h2><p>A*、RRT、Hybrid A* 与局部避障</p></div><div><span class="label">02 / CONTROL</span><h2>运动控制</h2><p>MPC、轨迹跟踪与机械臂运动学</p></div><div><span class="label">03 / LOCALIZE</span><h2>定位与导航</h2><p>SLAM、ROS 2 与 Nav2</p></div></section>
+<section class="section" id="articles" aria-labelledby="articles-title"><div class="sec-head"><h2 id="articles-title">文章精选</h2><a href="archive.html">全部文章 →</a></div>
+<div class="search" id="filters" hidden><label for="search">搜索</label><input id="search" type="search" placeholder="例如 MPC、SLAM"><button class="filter" type="button" data-filter="" aria-pressed="true">全部</button><button class="filter" type="button" data-filter="路径规划" aria-pressed="false">规划</button><button class="filter" type="button" data-filter="运动控制" aria-pressed="false">控制</button><button class="filter" type="button" data-filter="SLAM" aria-pressed="false">SLAM</button><button class="filter" type="button" data-filter="ROS" aria-pressed="false">ROS</button></div>
+<p class="status" id="result" aria-live="polite" hidden></p>
+<article class="article" data-tags="路径规划 A*算法 优化"><time datetime="2024-12-15">2024-12-15</time><div><h3><a href="posts/a-star-optimization.html">A*算法在移动机器人路径规划中的优化</a></h3><p>深入探讨A*算法的原理及其在实际机器人路径规划中的应用，包括启发式函数设计、动态障碍物处理以及性能优化技巧。</p><small>路径规划 / A*算法 / 优化</small></div><span class="arrow" aria-hidden="true">↗</span></article>
+<article class="article" data-tags="运动控制 MPC ROS"><time datetime="2024-12-08">2024-12-08</time><div><h3><a href="posts/mpc-controller.html">模型预测控制(MPC)在自主导航中的应用</a></h3><p>详解MPC控制器的数学原理、实现方法以及在移动机器人轨迹跟踪中的实战应用。包含完整的C++代码实现和ROS集成方案。</p><small>运动控制 / MPC / ROS</small></div><span class="arrow" aria-hidden="true">↗</span></article>
+<article class="article" data-tags="SLAM 定位 激光雷达"><time datetime="2024-11-28">2024-11-28</time><div><h3><a href="posts/slam-localization.html">基于激光雷达的SLAM定位技术详解</a></h3><p>从传感器融合到闭环检测，系统介绍2D/3D SLAM的关键技术。重点分析Cartographer和LOAM算法的实现原理与调试技巧。</p><small>SLAM / 定位 / 激光雷达</small></div><span class="arrow" aria-hidden="true">↗</span></article>
+<article class="article" data-tags="局部规划 DWA 避障 路径规划"><time datetime="2024-11-15">2024-11-15</time><div><h3><a href="posts/dynamic-window-approach.html">动态窗口法(DWA)局部路径规划实战</a></h3><p>介绍DWA算法的速度采样、轨迹评估和避障策略。分享在狭窄空间和动态环境下的参数调优经验与实际案例。</p><small>局部规划 / DWA / 避障</small></div><span class="arrow" aria-hidden="true">↗</span></article>
+<article class="article" data-tags="ROS2 导航 框架"><time datetime="2024-10-30">2024-10-30</time><div><h3><a href="posts/ros2-nav2-guide.html">ROS2 Navigation Stack深度解析</a></h3><p>全面解析ROS2 Nav2导航框架的架构设计、核心插件以及自定义规划器的开发流程。附带完整的仿真环境搭建教程。</p><small>ROS2 / 导航 / 框架</small></div><span class="arrow" aria-hidden="true">↗</span></article>
+</section>
+<section class="section" aria-label="评论"><details id="comments"><summary>查看讨论</summary><div id="comments-host"></div><p><a href="https://github.com/SongQ-Young/SongQ-Young.github.io/discussions">在 GitHub Discussions 中查看 ↗</a></p></details></section>
+</main><footer class="wrap footer"><span>SongQ-Young · 技术博客</span><div><a href="https://github.com/SongQ-Young">GitHub</a> · <a href="rss.xml">RSS 订阅</a></div></footer>
+<template id="comment-source"><script src="https://giscus.app/client.js"
                     data-repo="SongQ-Young/SongQ-Young.github.io"
                     data-repo-id="R_kgDOPvLCHw"
                     data-category="Announcements"
@@ -299,30 +36,10 @@
                     data-lang="zh-CN"
                     crossorigin="anonymous"
                     async>
-            </script>
-        </section>
-    </div>
-
-    <!-- 页脚 -->
-    <footer>
-        <p>&copy; 2024 SongQ-Young. All rights reserved.</p>
-        <div class="footer-links">
-            <a href="https://github.com/SongQ-Young" target="_blank">GitHub</a>
-            <a href="rss.xml">RSS</a>
-            <a href="#">隐私政策</a>
-            <a href="#">使用条款</a>
-        </div>
-        <p style="margin-top: 1rem;">Powered by GitHub Pages ❤️</p>
-    </footer>
-
-    <!-- 返回顶部按钮 -->
-    <button id="back-to-top" class="back-to-top">↑</button>
-
-    <!-- JavaScript -->
-    <script src="js/main.js"></script>
-
-    <!-- 可选：Particles.js 粒子背景效果 -->
-    <!-- 取消注释以启用粒子背景 -->
-    <!-- <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script> -->
-</body>
-</html>
+            </script></template>
+<script>
+(()=>{const root=document.documentElement,theme=document.querySelector('#theme');const media=matchMedia('(prefers-color-scheme:dark)');let saved;try{saved=localStorage.getItem('theme')}catch{};const set=t=>{root.dataset.theme=t;theme.textContent=t==='dark'?'浅色主题':'深色主题'};set(saved==='dark'||saved==='light'?saved:media.matches?'dark':'light');theme.hidden=false;theme.addEventListener('click',()=>{const t=root.dataset.theme==='dark'?'light':'dark';set(t);try{localStorage.setItem('theme',t)}catch{}});
+const search=document.querySelector('#search'),buttons=[...document.querySelectorAll('[data-filter]')],posts=[...document.querySelectorAll('.article')],status=document.querySelector('#result');let filter='';const update=()=>{const q=search.value.trim().toLowerCase();let n=0;for(const post of posts){post.hidden=!(post.dataset.tags.toLowerCase().includes(filter.toLowerCase())&&post.textContent.toLowerCase().includes(q));if(!post.hidden)n++}status.textContent=n?'显示 '+n+' 篇文章':'没有匹配的文章，试试其他关键词或分类。'};search.addEventListener('input',update);for(const btn of buttons)btn.addEventListener('click',()=>{filter=btn.dataset.filter;for(const b of buttons)b.setAttribute('aria-pressed',String(b===btn));update()});document.querySelector('#filters').hidden=false;status.hidden=false;update();
+const comments=document.querySelector('#comments');comments.addEventListener('toggle',()=>{if(!comments.open||comments.dataset.loaded||location.hostname!=='songq-young.github.io')return;const source=document.querySelector('#comment-source').content.querySelector('script'),node=document.createElement('script');for(const attr of source.attributes)node.setAttribute(attr.name,attr.value);document.querySelector('#comments-host').append(node);comments.dataset.loaded='true'});
+})();
+</script></body></html>
