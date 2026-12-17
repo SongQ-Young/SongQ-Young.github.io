@@ -5,19 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>前端性能优化实践 - SongQ-Young 的博客</title>
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/editorial.css">
 </head>
-<body>
+<body class="editorial-article">
     <nav class="navbar">
         <div class="nav-container">
             <a href="../index.html" class="nav-brand">SongQ-Young</a>
             <ul class="nav-menu">
                 <li><a href="../index.html" class="nav-link">首页</a></li>
                 <li><a href="../projects.html" class="nav-link">项目</a></li>
-                <li><a href="../archive.html" class="nav-link">归档</a></li>
+                <li><a href="../archive.html" class="nav-link">文章</a></li>
                 <li><a href="../about.html" class="nav-link">关于</a></li>
                 <li><button id="theme-toggle" class="theme-toggle">🌙 深色</button></li>
             </ul>
-            <button class="mobile-menu-btn">☰</button>
+            <button class="mobile-menu-btn" type="button" aria-label="打开导航">☰</button>
         </div>
     </nav>
 
@@ -37,7 +38,7 @@
                 </div>
             </header>
 
-            <div style="line-height: 1.8;">
+            <div class="editorial-post-body" style="line-height: 1.8;">
                 <h2 style="color: var(--primary-color); margin: 2rem 0 1rem;">🎯 为什么要优化性能？</h2>
                 <p style="margin-bottom: 1.5rem;">
                     用户体验直接影响产品成功与否。研究表明，页面加载时间每增加1秒，转化率就会下降7%。性能优化不仅能提升用户体验，还能提高SEO排名。
