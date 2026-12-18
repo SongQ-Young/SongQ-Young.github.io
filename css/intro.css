@@ -43,3 +43,42 @@ html:has(.cinema-dialog[open]){overflow:hidden}
  .cinema-dialog .cinema-scene *{animation:none!important;transition:none!important}
  .cinema-dialog .cinema-image img{transform:none!important}
 }
+
+/* Cloud Letter: the existing entry flow, with original dawn artwork. */
+.cloud-intro,.cloud-intro::backdrop{background:#344d68}
+.cloud-intro .cinema-scene{background:radial-gradient(ellipse at 70% 35%,#f7dbb8 0%,#8c9db4 31%,#49657a 63%,#263f57 100%)}
+.cloud-intro .cinema-image img{object-position:68% 44%;transform-origin:70% 39%}
+.cloud-intro .cinema-vignette{background:linear-gradient(90deg,#172d47d9 0%,#243853a8 30%,#617c9a12 70%),linear-gradient(0deg,#152a46bd 0%,transparent 28%,transparent 77%,#223a55b3 100%)}
+.cloud-intro .cinema-copy{width:min(100%,580px);padding-block:24px}
+.cloud-intro .cinema-kicker{color:#f9dca6;letter-spacing:.19em}
+.cloud-intro .cinema-kicker span{font-size:1.25em;margin-inline-end:.4em}
+.cloud-intro h2{font-size:clamp(58px,8.5vw,127px);letter-spacing:.045em;line-height:1.1;font-family:"Noto Serif CJK SC","Songti SC",STSong,serif;text-shadow:0 3px 34px #1f345ac9}
+.cloud-intro .cinema-enter{background:#fff1cf;color:#27364d;border:1px solid #fff4df;border-radius:40px;box-shadow:0 3px 24px #ffe9bd4a;padding-inline:23px}
+.cloud-intro .cinema-enter:hover{background:#fff8e8}
+.cloud-intro .cinema-skip{border-radius:30px;background:#253e58b8}
+.cloud-intro .cinema-top,.cloud-intro .cinema-foot{color:#fff5e5}
+.cloud-intro .cinema-scene[data-loaded] img{animation:cloud-flight 10s cubic-bezier(.15,.6,.3,1) both}
+.cloud-intro[data-opening] .cinema-scene[data-loaded] img{animation:none;transform:scale(1.37)}
+.cloud-intro[data-opening] .cinema-copy{transform:translateY(-14px)}
+.cloud-intro .cinema-fade{background:radial-gradient(ellipse at 72% 35%,#263b51,#101923 72%)}
+.cloud-motes{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.cloud-motes i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff1c3;box-shadow:0 0 9px 2px #fff3cb75;opacity:.35;animation:cloud-mote 8s ease-in-out infinite}
+.cloud-motes i:nth-child(1){left:68%;top:67%;animation-delay:-2s}
+.cloud-motes i:nth-child(2){left:76%;top:53%;animation-delay:-5s}
+.cloud-motes i:nth-child(3){left:83%;top:78%;animation-delay:-3s}
+.cloud-motes i:nth-child(4){left:61%;top:32%;animation-delay:-7s}
+.cloud-motes i:nth-child(5){left:47%;top:67%;animation-delay:-1s}
+.cloud-motes i:nth-child(6){left:91%;top:44%;animation-delay:-6s}
+.cloud-motes i:nth-child(7){left:56%;top:82%;animation-delay:-4s}
+@keyframes cloud-flight{from{transform:scale(1.01)}to{transform:scale(1.09)}}
+@keyframes cloud-mote{0%,100%{opacity:.18;transform:translate(0,0)}50%{opacity:.75;transform:translate(13px,-26px)}}
+@media(max-width:700px){
+ .cloud-intro .cinema-image img{object-position:70% 45%}
+ .cloud-intro .cinema-vignette{background:linear-gradient(0deg,#172e48ed 0%,#263e59b5 34%,#49678008 76%,#263c57ab 100%)}
+ .cloud-intro .cinema-copy{padding-block:0}
+ .cloud-intro h2{font-size:clamp(47px,12vw,78px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .cloud-intro .cinema-scene[data-loaded] img,.cloud-motes i{animation:none!important;transform:none!important}
+}
+.cloud-intro .cinema-fade{background:radial-gradient(ellipse at 72% 35%,#f9e4bc,#f7f5ef 74%)}
