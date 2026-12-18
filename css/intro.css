@@ -81,3 +81,4 @@ html:has(.cinema-dialog[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){
  .cloud-intro .cinema-scene[data-loaded] img,.cloud-motes i{animation:none!important;transform:none!important}
 }
+.cloud-intro .cinema-fade{background:radial-gradient(ellipse at 72% 35%,#f9e4bc,#f7f5ef 74%)}

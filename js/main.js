@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // 1. 主题切换功能
 function initTheme() {
     const themeToggle = document.getElementById('theme-toggle');
-    const defaultTheme = document.body.classList.contains('editorial-article') ? 'dark' : 'light';
+    const defaultTheme = 'light';
     let savedTheme = defaultTheme;
     try {
         const stored = localStorage.getItem('theme');
