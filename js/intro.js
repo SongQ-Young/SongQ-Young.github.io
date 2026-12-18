@@ -2,7 +2,7 @@
  const box=document.querySelector('#cinema-intro'),main=document.querySelector('#main');
  if(!box||!main||typeof box.showModal!=='function')return;
  const scene=box.querySelector('.cinema-scene'),img=box.querySelector('img'),replay=document.querySelector('#intro-replay');
- const reduce=matchMedia('(prefers-reduced-motion: reduce)'),key='songq-cinema-seen-v1';
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)'),key='songq-cloud-letter-seen-v1';
  let seen=false,closing=false,timer,pending;
  try{seen=sessionStorage.getItem(key)==='1';}catch{}
  function show(){
