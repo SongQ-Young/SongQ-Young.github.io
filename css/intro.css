@@ -26,6 +26,8 @@ html:has(.cinema-dialog[open]){overflow:hidden}
 .cinema-dialog[data-opening] img{animation:none;transform:scale(1.62)}
 .cinema-dialog[data-opening] .cinema-fade{opacity:1}
 .replay-intro{border:0;background:none;color:var(--accent,#285c49);padding:0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:.22em}
+.home-replay{display:inline-flex;align-items:center;gap:.5em;min-height:44px;margin-top:16px;padding:0 13px;border:1px solid #8e765f;border-radius:2px;font-size:.88rem;text-decoration:none}
+.home-replay:hover{background:#ead0ad13;border-color:var(--accent,#eec794)}
 .replay-intro[hidden]{display:none!important}
 @keyframes cinema-drift{from{transform:scale(1.025)}to{transform:scale(1.095)}}
 @media(max-width:700px){
