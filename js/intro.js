@@ -1,13 +1,13 @@
 (()=>{
  const box=document.querySelector('#cinema-intro'),main=document.querySelector('#main');
  if(!box||!main||typeof box.showModal!=='function')return;
- const scene=box.querySelector('.cinema-scene'),img=box.querySelector('img'),replay=document.querySelector('#intro-replay');
+ const scene=box.querySelector('.cinema-scene'),img=box.querySelector('img'),replayButtons=document.querySelectorAll('[data-intro-replay]');
  const reduce=matchMedia('(prefers-reduced-motion: reduce)'),key='songq-cinema-seen-v1';
- let seen=false,closing=false,timer,pending;
+ let seen=false,closing=false,timer,pending,trigger;
  try{seen=sessionStorage.getItem(key)==='1';}catch{}
- function show(){
+ function show(from){
   if(box.open)return;
-  closing=false;delete box.dataset.opening;box.showModal();
+  trigger=from;closing=false;delete box.dataset.opening;box.showModal();
   if(!img.hasAttribute('src')){
    img.addEventListener('load',()=>{scene.dataset.loaded='';},{once:true});
    img.src=img.dataset.src;
@@ -16,7 +16,9 @@
  }
  function finish(){
   clearTimeout(timer);if(pending)cancelAnimationFrame(pending);pending=null;delete box.dataset.opening;
-  if(box.open)box.close();main.focus({preventScroll:true});window.scrollTo(0,0);
+  if(box.open)box.close();
+  if(trigger){trigger.focus({preventScroll:true});trigger=null;}
+  else{main.focus({preventScroll:true});window.scrollTo(0,0);}
  }
  function leave(animate){
   if(closing){if(!animate)finish();return;}
@@ -33,8 +35,10 @@
  box.querySelector('#intro-enter').addEventListener('click',()=>leave(true));
  box.querySelector('#intro-skip').addEventListener('click',()=>leave(false));
  box.addEventListener('cancel',e=>{e.preventDefault();leave(false);});
- replay.hidden=false;
- replay.addEventListener('click',()=>{img.style.animation='';img.style.transform='';show();});
+ replayButtons.forEach(button=>{
+  button.hidden=false;
+  button.addEventListener('click',()=>{img.style.animation='';img.style.transform='';show(button);});
+ });
  reduce.addEventListener?.('change',()=>{if(reduce.matches&&closing)finish();});
  if(!seen&&!location.hash)show();
 })();
